@@ -6,7 +6,7 @@ import { formatDate, isDeparted, todayLocalISO } from '../lib/format'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 import { useTripsByDate } from '../lib/useTrips'
 import { getScheduleDate } from '../lib/scheduleDate'
-import { routeMatchesEndpoints, routeSearchText } from '../lib/routeMatch'
+import { routeMatchesEndpoints, routeSearchText, normText } from '../lib/routeMatch'
 
 // One toggleable "Детальніше" panel per trip card. Renders only fields that
 // were actually filled in, so old trips with no extended data don't show
@@ -196,7 +196,7 @@ function Schedule() {
 
     const dateMatch = filterDate ? trip.date === filterDate : true
     const searchText = routeSearchText(route, trip.date, trip.time)
-    const searchMatch = searchQuery ? searchText.includes(searchQuery.toLowerCase()) : true
+    const searchMatch = searchQuery ? searchText.includes(normText(searchQuery)) : true
 
     return routeMatch && dateMatch && searchMatch
   })
