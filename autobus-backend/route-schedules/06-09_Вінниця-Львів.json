@@ -13,7 +13,7 @@
       "departure": "23:45",
       "seats": 20,
       "price": 1000,
-      "active": true,
+      "active": false,
       "departurePoint": "Вінниця, вулиця Хмельницьке шосе, 114-І",
       "arrivalPoint": "Львів, вулиця Стрийська, 109",
       "busModel": "Mercedes-Benz",

@@ -15,7 +15,7 @@
       "departure": "23:45",
       "seats": 20,
       "price": 2100,
-      "active": true,
+      "active": false,
       "departurePoint": "Вінниця, вулиця Хмельницьке шосе, 114-І",
       "arrivalPoint": "Полтава, вулиця Великотирнівська, 7",
       "busModel": "Mercedes-Benz",

@@ -15,7 +15,7 @@
       "departure": "19:30",
       "seats": 20,
       "price": 2400,
-      "active": true,
+      "active": false,
       "departurePoint": "Кам'янець-Подільський, вулиця Князів Коріатовичів, 19, Кам'янець-Подільський, Хмельницька область",
       "arrivalPoint": "Харків, вулиця Євгена Котляра, 15а",
       "busModel": "Mercedes-Benz",

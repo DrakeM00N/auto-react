@@ -15,7 +15,7 @@
       "departure": "12:45",
       "seats": 20,
       "price": 2600,
-      "active": true,
+      "active": false,
       "departurePoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "arrivalPoint": "Івано-Франківськ, вул. Горбачевського, 14а",
       "busModel": "Mercedes-Benz",

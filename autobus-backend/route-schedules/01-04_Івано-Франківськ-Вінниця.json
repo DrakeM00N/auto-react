@@ -15,7 +15,7 @@
       "departure": "14:00",
       "seats": 20,
       "price": 1300,
-      "active": true,
+      "active": false,
       "departurePoint": "Івано-Франківськ, вулиця Горбачевського, 14а",
       "arrivalPoint": "Вінниця, вулиця Хмельницьке шосе, 114-І",
       "busModel": "Mercedes-Benz",

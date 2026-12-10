@@ -14,7 +14,7 @@
       "departure": "13:15",
       "seats": 20,
       "price": 2100,
-      "active": true,
+      "active": false,
       "departurePoint": "Автостанція «Миргород», вул. Воскресенська, 9",
       "arrivalPoint": "Тернопіль, АЗС \"ОККО\", вулиця Збаразьке кільце, 1",
       "busModel": "Mercedes-Benz",

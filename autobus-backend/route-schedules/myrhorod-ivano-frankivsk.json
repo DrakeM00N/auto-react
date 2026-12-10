@@ -15,7 +15,7 @@
       "departure": "13:15",
       "seats": 20,
       "price": 2700,
-      "active": true,
+      "active": false,
       "departurePoint": "Автостанція «Миргород», вул. Воскресенська, 9",
       "arrivalPoint": "Івано-Франківськ, вулиця Горбачевського, 14а",
       "busModel": "Mercedes-Benz",

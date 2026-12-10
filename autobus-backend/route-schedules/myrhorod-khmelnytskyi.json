@@ -14,7 +14,7 @@
       "departure": "13:15",
       "seats": 20,
       "price": 2100,
-      "active": true,
+      "active": false,
       "departurePoint": "Автостанція «Миргород», вул. Воскресенська, 9",
       "arrivalPoint": "Хмельницький, вулиця Вінницька, 2/2",
       "busModel": "Mercedes-Benz",

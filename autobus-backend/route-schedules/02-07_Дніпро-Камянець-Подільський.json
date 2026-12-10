@@ -15,7 +15,7 @@
       "departure": "12:45",
       "seats": 20,
       "price": 2300,
-      "active": true,
+      "active": false,
       "departurePoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "arrivalPoint": "Кам'янець-Подільський, вулиця Князів Коріатовичів, 19, Хмельницька область",
       "busModel": "Mercedes-Benz",

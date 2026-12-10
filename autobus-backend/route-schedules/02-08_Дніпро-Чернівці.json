@@ -15,7 +15,7 @@
       "departure": "12:45",
       "seats": 20,
       "price": 2400,
-      "active": true,
+      "active": false,
       "departurePoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "arrivalPoint": "Чернівці, вулиця Головна 219",
       "busModel": "Mercedes-Benz",

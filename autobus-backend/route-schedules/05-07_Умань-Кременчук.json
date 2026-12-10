@@ -15,7 +15,7 @@
       "departure": "02:00",
       "seats": 20,
       "price": 1300,
-      "active": true,
+      "active": false,
       "departurePoint": "Умань, вулиця Київська, 1",
       "arrivalPoint": "Кременчук, вул. Халаменюка 7",
       "busModel": "Mercedes-Benz",

@@ -15,7 +15,7 @@
       "departure": "21:30",
       "seats": 20,
       "price": 1500,
-      "active": true,
+      "active": false,
       "departurePoint": "Умань, вулиця Київська, 1",
       "arrivalPoint": "Чернівці, вулиця Головна 219",
       "busModel": "Mercedes-Benz",

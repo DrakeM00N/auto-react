@@ -15,7 +15,7 @@
       "departure": "12:00",
       "seats": 20,
       "price": 1500,
-      "active": true,
+      "active": false,
       "departurePoint": "Харків, вул. Євгена Котляра 11, маг. Чемпіон взуття",
       "arrivalPoint": "Черкаси, вулиця Володимира Ложешнікова, 7",
       "busModel": "Mercedes-Benz",

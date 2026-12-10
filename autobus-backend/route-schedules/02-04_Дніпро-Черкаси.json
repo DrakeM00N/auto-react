@@ -15,7 +15,7 @@
       "departure": "12:45",
       "seats": 20,
       "price": 1300,
-      "active": true,
+      "active": false,
       "departurePoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "arrivalPoint": "Черкаси, вулиця Володимира Ложешнікова, 7",
       "busModel": "Mercedes-Benz",

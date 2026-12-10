@@ -15,7 +15,7 @@
       "departure": "23:45",
       "seats": 20,
       "price": 2300,
-      "active": true,
+      "active": false,
       "departurePoint": "Вінниця, вулиця Хмельницьке шосе, 114-І",
       "arrivalPoint": "Харків, вулиця Євгена Котляра, 15а",
       "busModel": "Mercedes-Benz",

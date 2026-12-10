@@ -15,7 +15,7 @@
       "departure": "12:45",
       "seats": 10,
       "price": 2900,
-      "active": true,
+      "active": false,
       "departurePoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "arrivalPoint": "Буковель, Зупинка \"Траса 1-В\" (1-й підйомник)",
       "busModel": "Mercedes-Benz",
