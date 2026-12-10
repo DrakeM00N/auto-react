@@ -14,7 +14,7 @@
       "departure": "18:00",
       "seats": 20,
       "price": 1200,
-      "active": false,
+      "active": true,
       "departurePoint": "Львів, вулиця Стрийська, 109",
       "arrivalPoint": "Умань, вулиця Київська, 1",
       "busModel": "Mercedes-Benz",
@@ -24,7 +24,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {

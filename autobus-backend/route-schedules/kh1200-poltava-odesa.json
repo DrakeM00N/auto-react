@@ -11,7 +11,7 @@
       "departure": "14:10",
       "seats": 20,
       "price": 1500,
-      "active": false,
+      "active": true,
       "departurePoint": "Полтава, вулиця Великотирнівська, 7",
       "arrivalPoint": "Одеса А/С \"Старосінна\", вулиця Старосінна площа, 1А",
       "busModel": "Mercedes",
@@ -21,7 +21,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {

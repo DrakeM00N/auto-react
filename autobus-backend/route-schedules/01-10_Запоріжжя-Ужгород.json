@@ -6,11 +6,11 @@
       "days": [
         "mon", "tue", "wed", "fri", "sat", "sun"
       ],
-      "departure": "11:20",
+      "departure": "11:00",
       "seats": 20,
       "price": 3500,
-      "active": false,
-      "departurePoint": "Запоріжжя, Проспект Соборний, 218а (МакДональдс)",
+      "active": true,
+      "departurePoint": "Запоріжжя, Петра Сагайдачного, 1",
       "arrivalPoint": "Ужгород, Залізничний вокзал, Станційна 9",
       "busModel": "Mercedes-Benz",
       "carrier": "BusToRIA",
@@ -19,12 +19,12 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-30",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {
           "name": "Запоріжжя",
-          "address": "Проспект Соборний, 218а (МакДональдс)",
+          "address": "Петра Сагайдачного, 1 (поруч із будівлею Дніпровської районної адміністрації)",
           "offsetMin": 0
         },
         {
@@ -35,42 +35,42 @@
         {
           "name": "Кременчук А/С \"Привокзальна\"",
           "address": "вулиця Халаменюка, 7",
-          "offsetMin": 220
+          "offsetMin": 285
         },
         {
           "name": "Кропивницький Автовокзал",
           "address": "вулиця Олександрівське шосе, 1",
-          "offsetMin": 390
+          "offsetMin": 450
         },
         {
           "name": "Умань Автовокзал",
           "address": "вулиця Київська, 1",
-          "offsetMin": 570
+          "offsetMin": 630
         },
         {
           "name": "Вінниця",
           "address": "вулиця Хмельницьке шосе, 114-І",
-          "offsetMin": 710
+          "offsetMin": 770
         },
         {
           "name": "Хмельницький (АЗС \"WOG\")",
           "address": "вулиця Вінницька, 2/2",
-          "offsetMin": 815
+          "offsetMin": 900
         },
         {
           "name": "Тернопіль (АЗС \"ОККО\")",
           "address": "вулиця Збаразьке кільце, 1",
-          "offsetMin": 900
+          "offsetMin": 960
         },
         {
           "name": "Львів",
           "address": "вулиця Стрийська, 109",
-          "offsetMin": 1100
+          "offsetMin": 1140
         },
         {
           "name": "Ужгород Залізничний вокзал",
           "address": "Станційна 9",
-          "offsetMin": 1380
+          "offsetMin": 1440
         }
       ],
       "exceptions": []

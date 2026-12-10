@@ -11,7 +11,7 @@
       "departure": "12:00",
       "seats": 20,
       "price": 1900,
-      "active": false,
+      "active": true,
       "departurePoint": "Харків, вул. Євгена Котляра 11, маг. Чемпіон взуття",
       "arrivalPoint": "Одеса А/С \"Старосінна\", вулиця Старосінна площа, 1А",
       "busModel": "Mercedes",
@@ -21,7 +21,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {

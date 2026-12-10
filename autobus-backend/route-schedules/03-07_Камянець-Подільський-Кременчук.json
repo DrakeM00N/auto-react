@@ -15,7 +15,7 @@
       "departure": "19:30",
       "seats": 20,
       "price": 2000,
-      "active": false,
+      "active": true,
       "departurePoint": "Кам'янець-Подільський, вулиця Князів Коріатовичів, 19, Кам'янець-Подільський, Хмельницька область",
       "arrivalPoint": "Кременчук, вул. Халаменюка 7",
       "busModel": "Mercedes-Benz",
@@ -25,7 +25,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {
@@ -36,22 +36,22 @@
         {
           "name": "Вінниця",
           "address": "вулиця Хмельницьке шосе, 114-І",
-          "offsetMin": 135
+          "offsetMin": 240
         },
         {
           "name": "Умань Автовокзал",
           "address": "вулиця Київська, 1",
-          "offsetMin": 270
+          "offsetMin": 360
         },
         {
           "name": "Автовокзал Черкаси 2",
           "address": "вулиця Володимира Ложешнікова, 7",
-          "offsetMin": 420
+          "offsetMin": 540
         },
         {
           "name": "Кременчук",
           "address": "вул. Халаменюка 7",
-          "offsetMin": 540
+          "offsetMin": 660
         }
       ],
       "exceptions": []

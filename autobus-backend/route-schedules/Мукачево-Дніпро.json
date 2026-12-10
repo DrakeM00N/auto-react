@@ -14,7 +14,7 @@
       "departure": "12:50",
       "seats": 20,
       "price": 3400,
-      "active": false,
+      "active": true,
       "departurePoint": "Мукачево, вулиця Юрія Чорі, 14/16",
       "arrivalPoint": "Дніпро, вулиця 128-ї Бригади Тероборони, 10",
       "busModel": "Mercedes-Benz",
@@ -24,7 +24,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-23",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {

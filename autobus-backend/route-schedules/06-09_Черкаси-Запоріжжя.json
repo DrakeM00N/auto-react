@@ -15,9 +15,9 @@
       "departure": "04:30",
       "seats": 20,
       "price": 1500,
-      "active": false,
+      "active": true,
       "departurePoint": "Черкаси, вулиця Володимира Ложешнікова, 7",
-      "arrivalPoint": "Запоріжжя, Проспект Соборний, 218а (МакДональдс)",
+      "arrivalPoint": "Запоріжжя, Петра Сагайдачного, 1",
       "busModel": "Mercedes-Benz",
       "carrier": "BusToRIA",
       "amenities": [
@@ -25,7 +25,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {
@@ -45,7 +45,7 @@
         },
         {
           "name": "Запоріжжя",
-          "address": "Проспект Соборний, 218а (МакДональдс)",
+          "address": "Петра Сагайдачного, 1 (поруч із будівлею Дніпровської районної адміністрації)",
           "offsetMin": 390
         }
       ],

@@ -12,12 +12,12 @@
         "sat",
         "sun"
       ],
-      "departure": "02:00",
+      "departure": "01:30",
       "seats": 20,
       "price": 1800,
-      "active": false,
+      "active": true,
       "departurePoint": "Умань, вулиця Київська, 1",
-      "arrivalPoint": "Запоріжжя, Проспект Соборний, 218а (МакДональдс)",
+      "arrivalPoint": "Запоріжжя, Петра Сагайдачного, 1",
       "busModel": "Mercedes-Benz",
       "carrier": "BusToRIA",
       "amenities": [
@@ -25,7 +25,7 @@
         "Розетки USB",
         "Місце для багажу"
       ],
-      "validFrom": "2026-11-09",
+      "validFrom": "2026-12-07",
       "validUntil": null,
       "stops": [
         {
@@ -36,22 +36,22 @@
         {
           "name": "Автовокзал Черкаси 2",
           "address": "вулиця Володимира Ложешнікова, 7",
-          "offsetMin": 150
+          "offsetMin": 180
         },
         {
           "name": "Кременчук",
           "address": "вул. Халаменюка 7",
-          "offsetMin": 270
+          "offsetMin": 300
         },
         {
           "name": "Дніпро",
           "address": "вулиця 128-ї Бригади Тероборони, 10",
-          "offsetMin": 450
+          "offsetMin": 480
         },
         {
           "name": "Запоріжжя",
-          "address": "Проспект Соборний, 218а (МакДональдс)",
-          "offsetMin": 540
+          "address": "Петра Сагайдачного, 1 (поруч із будівлею Дніпровської районної адміністрації)",
+          "offsetMin": 570
         }
       ],
       "exceptions": []
