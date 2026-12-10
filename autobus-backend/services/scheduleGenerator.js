@@ -110,15 +110,23 @@ function buildSyncStatements(schedule, stops, trips) {
   return statements
 }
 
-async function generateUpcomingTrips(daysAhead = 60) {
+async function ensureStateTable() {
+  await db.execute(`CREATE TABLE IF NOT EXISTS schedule_generation_state (
+    schedule_id INTEGER PRIMARY KEY,
+    generated_until TEXT NOT NULL
+  )`)
+}
+
+// backfill: true — идти от сегодня и заполнить все пропуски (после массового удаления рейсов)
+async function generateUpcomingTrips(daysAhead = 60, { backfill = false } = {}) {
   if (!Number.isInteger(daysAhead) || daysAhead < 0) {
     throw new Error('daysAhead must be a non-negative integer')
   }
 
+  await ensureStateTable()
   const today = formatDate(todayInKyiv())
 
-  // 4 запроса вместо тысяч
-  const [schedulesResult, exceptionsResult, futureTripsResult, latestResult] = await Promise.all([
+  const [schedulesResult, exceptionsResult, futureTripsResult, latestResult, stateResult] = await Promise.all([
     db.execute(`
       SELECT id, route_id, days_of_week, departure_time, seats, price, departure_point,
         arrival_point, bus_model, carrier, amenities, stops, valid_from, valid_until
@@ -126,19 +134,26 @@ async function generateUpcomingTrips(daysAhead = 60) {
     `),
     db.execute(`SELECT schedule_id, date FROM schedule_exceptions WHERE action = 'cancel'`),
     db.execute({
-      sql: `SELECT id, schedule_id, date, time, arrival_date, arrival_time, departure_point,
+      sql: `SELECT id, route_id, schedule_id, date, time, arrival_date, arrival_time, departure_point,
               arrival_point, carrier, amenities, intermediate_stops, stops_timeline
-            FROM trips WHERE schedule_id IS NOT NULL AND date >= ?`,
+            FROM trips WHERE date >= ?`,
       args: [today],
     }),
     db.execute(`SELECT schedule_id, MAX(date) AS latest_date FROM trips
                 WHERE schedule_id IS NOT NULL GROUP BY schedule_id`),
+    db.execute(`SELECT schedule_id, generated_until FROM schedule_generation_state`),
   ])
 
   const cancelled = new Set(exceptionsResult.rows.map(r => `${r.schedule_id}:${r.date}`))
   const latestBySchedule = new Map(latestResult.rows.map(r => [r.schedule_id, r.latest_date]))
+  const stateBySchedule = new Map(stateResult.rows.map(r => [r.schedule_id, r.generated_until]))
+  const existingBySchedule = new Set() // schedule_id:date
+  const existingBySlot = new Set() // route_id:date:time
   const tripsBySchedule = new Map()
   for (const trip of futureTripsResult.rows) {
+    existingBySlot.add(`${trip.route_id}:${trip.date}:${trip.time}`)
+    if (trip.schedule_id == null) continue
+    existingBySchedule.add(`${trip.schedule_id}:${trip.date}`)
     if (!tripsBySchedule.has(trip.schedule_id)) tripsBySchedule.set(trip.schedule_id, [])
     tripsBySchedule.get(trip.schedule_id).push(trip)
   }
@@ -154,8 +169,13 @@ async function generateUpcomingTrips(daysAhead = 60) {
 
     statements.push(...buildSyncStatements(schedule, stops, tripsBySchedule.get(schedule.id) || []))
 
-    const latestDate = latestBySchedule.get(schedule.id)
-    const startDate = latestDate ? addDays(new Date(`${latestDate}T00:00:00Z`), 1) : todayInKyiv()
+    // Отметка «сгенерировано до»: всё, что до неё и отсутствует, считается удалённым вручную
+    const mark = stateBySchedule.get(schedule.id) ?? latestBySchedule.get(schedule.id)
+    let startDate = todayInKyiv()
+    if (!backfill && mark) {
+      const afterMark = addDays(new Date(`${mark}T00:00:00Z`), 1)
+      if (afterMark > startDate) startDate = afterMark
+    }
 
     for (let date = startDate; date <= horizonDate; date = addDays(date, 1)) {
       const dateString = formatDate(date)
@@ -163,6 +183,12 @@ async function generateUpcomingTrips(daysAhead = 60) {
       if (schedule.valid_from && dateString < schedule.valid_from) continue
       if (schedule.valid_until && dateString > schedule.valid_until) continue
       if (cancelled.has(`${schedule.id}:${dateString}`)) continue
+
+      const scheduleKey = `${schedule.id}:${dateString}`
+      const slotKey = `${schedule.route_id}:${dateString}:${schedule.departure_time}`
+      if (existingBySchedule.has(scheduleKey) || existingBySlot.has(slotKey)) continue
+      existingBySchedule.add(scheduleKey)
+      existingBySlot.add(slotKey)
 
       const d = buildTripData(schedule, stops, date)
       statements.push({
@@ -180,6 +206,13 @@ async function generateUpcomingTrips(daysAhead = 60) {
       })
       created += 1
     }
+
+    statements.push({
+      sql: `INSERT INTO schedule_generation_state (schedule_id, generated_until) VALUES (?, ?)
+            ON CONFLICT(schedule_id) DO UPDATE SET
+              generated_until = MAX(generated_until, excluded.generated_until)`,
+      args: [schedule.id, formatDate(horizonDate)],
+    })
   }
 
   await runBatched(statements)
