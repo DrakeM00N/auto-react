@@ -15,7 +15,7 @@
       "departure": "11:20",
       "seats": 20,
       "price": 2100,
-      "active": true,
+      "active": false,
       "departurePoint": "Запоріжжя, Проспект Соборний, 218а (МакДональдс)",
       "arrivalPoint": "Вінниця, вулиця Хмельницьке шосе, 114-І",
       "busModel": "Mercedes-Benz",

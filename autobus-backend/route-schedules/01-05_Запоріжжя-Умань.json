@@ -15,7 +15,7 @@
       "departure": "11:20",
       "seats": 20,
       "price": 1800,
-      "active": true,
+      "active": false,
       "departurePoint": "Запоріжжя, Проспект Соборний, 218а (МакДональдс)",
       "arrivalPoint": "Умань, вулиця Київська, 1",
       "busModel": "Mercedes-Benz",
