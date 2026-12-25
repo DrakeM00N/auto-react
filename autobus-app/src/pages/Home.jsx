@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useData } from '../context/DataContext'
 import { isPrerender, useSiteStats, useUpcomingTrips } from '../lib/useTrips'
 import { formatDate } from '../lib/format'
@@ -56,6 +56,7 @@ function TripSearch({ routes }) {
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [date, setDate] = useState('')
+useEffect(() => setDate(new Date().toLocaleDateString('sv-SE')), [])
   const sorted = list => [...new Set(list)].sort((x, y) => x.localeCompare(y, 'uk'))
   const fromCities = sorted(routes.map(r => r.from))
   const toCities = sorted(routes.filter(r => !from || r.from === from).map(r => r.to))
@@ -70,13 +71,13 @@ function TripSearch({ routes }) {
     <form className="home-search" onSubmit={submit}>
       <label>Звідки
         <select value={from} onChange={e => { setFrom(e.target.value); setTo('') }}>
-          <option value="">Будь-яке місто</option>
+          <option value="">Оберіть місто</option>
           {fromCities.map(c => <option key={c}>{c}</option>)}
         </select>
       </label>
       <label>Куди
         <select value={to} onChange={e => setTo(e.target.value)}>
-          <option value="">Будь-яке місто</option>
+          <option value="">Оберіть місто</option>
           {toCities.map(c => <option key={c}>{c}</option>)}
         </select>
       </label>
