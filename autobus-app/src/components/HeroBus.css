@@ -1,0 +1,28 @@
+.home-hero { overflow: hidden; }
+.home-bus { overflow: visible; }
+
+.hb-road  { animation: hb-road .35s linear infinite; }
+.hb-wheel { animation: hb-spin .8s linear infinite; }
+.hb-body  { animation: hb-bounce .6s ease-in-out infinite; }
+.hb-beam  { animation: hb-flicker 3s ease-in-out infinite; }
+.hb-lamp  { animation: hb-lamp 6s linear infinite; }
+
+/* яскравість: світіння навколо всього автобуса */
+.hb-body rect[fill="#FFE9B0"] { filter: drop-shadow(0 0 6px #FFD66B); }
+.hb-bulb  { animation: hb-blink 1.2s ease-in-out infinite; }
+
+@keyframes hb-blink   { 50% { opacity: .35; } }
+@keyframes hb-road    { to { stroke-dashoffset: 64; } }
+@keyframes hb-spin    { to { transform: rotate(360deg); } }
+@keyframes hb-bounce  { 50% { transform: translateY(-1.5px); } }
+@keyframes hb-flicker { 50% { opacity: .7; } }
+@keyframes hb-lamp {
+  0%   { transform: translateX(800px); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { transform: translateX(-160px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-road, .hb-wheel, .hb-body, .hb-beam, .hb-bulb { animation: none; }
+  .hb-lamp { display: none; }
+}

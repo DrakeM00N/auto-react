@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useData } from '../context/DataContext'
 import { isPrerender, useSiteStats, useUpcomingTrips } from '../lib/useTrips'
@@ -6,6 +6,8 @@ import { formatDate } from '../lib/format'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 import { useCountUp } from '../lib/useCountUp'
 import { routePath } from '../lib/routeSlug'
+import './Home.css'
+import HeroBus from '../components/HeroBus'
 
 const FAQ_ITEMS = [
   {
@@ -34,73 +36,57 @@ const FAQ_ITEMS = [
   },
 ]
 
-const BusIllustration = () => (
-  <svg width="100%" viewBox="0 0 480 280" role="img" xmlns="http://www.w3.org/2000/svg" style={{ maxWidth: '480px' }}>
-    <title>Ілюстрація автобуса BusToRIA</title>
-    <desc>Стилізований контурний автобус на дорозі</desc>
+const ICONS = {
+  ticket: <><path d="M8 18h48v9a5 5 0 0 0 0 10v9H8v-9a5 5 0 0 0 0-10z" /><path d="M40 20v5m0 5v5m0 5v5" /></>,
+  card: <><rect x="8" y="15" width="48" height="34" rx="5" /><path d="M8 26h48M16 40h12" /></>,
+  phone: <><rect x="18" y="6" width="28" height="52" rx="6" /><path d="M25 22h6v6h-6zM35 22h4v4h-4zM25 34h4v4h-4zM33 32h6v6h-6zM28 50h8" /></>,
+  user: <><circle cx="32" cy="22" r="11" /><path d="M11 54c2-12 10-18 21-18s19 6 21 18" /></>,
+}
 
-    <circle cx="40" cy="35" r="2" fill="#FFC93C" opacity="0.4"/>
-    <circle cx="90" cy="20" r="1.5" fill="#FFC93C" opacity="0.3"/>
-    <circle cx="150" cy="40" r="2" fill="#FFC93C" opacity="0.5"/>
-    <circle cx="220" cy="15" r="1.5" fill="#FFC93C" opacity="0.3"/>
-    <circle cx="290" cy="35" r="2" fill="#FFC93C" opacity="0.4"/>
-    <circle cx="360" cy="18" r="1.5" fill="#FFC93C" opacity="0.3"/>
-    <circle cx="430" cy="42" r="2" fill="#FFC93C" opacity="0.5"/>
-    <circle cx="60" cy="65" r="1" fill="#FFC93C" opacity="0.25"/>
-    <circle cx="400" cy="55" r="1" fill="#FFC93C" opacity="0.25"/>
 
-    <line x1="0" y1="195" x2="480" y2="195" stroke="#FFC93C" strokeWidth="1.5" opacity="0.12"/>
-    <line x1="0" y1="208" x2="480" y2="208" stroke="#FFC93C" strokeWidth="1" opacity="0.07"/>
+const BENEFITS = [
+  ['ticket', 'Квиток онлайн', 'Оберіть рейс і забронюйте місце без черги в касі.'],
+  ['card', 'Оплата карткою', 'Сплачуйте за квиток одразу під час бронювання.'],
+  ['phone', 'Квиток у телефоні', 'Електронний квиток можна зберегти або роздрукувати.'],
+  ['user', 'Особистий кабінет', 'Усі ваші бронювання зібрані в одному місці.'],
+]
 
-    <rect x="0" y="210" width="30" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="55" y="210" width="45" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="130" y="210" width="45" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="205" y="210" width="45" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="280" y="210" width="45" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="355" y="210" width="45" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
-    <rect x="430" y="210" width="50" height="3" rx="1.5" fill="#FFC93C" opacity="0.25"/>
+function TripSearch({ routes }) {
+  const navigate = useNavigate()
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  const [date, setDate] = useState('')
+  const sorted = list => [...new Set(list)].sort((x, y) => x.localeCompare(y, 'uk'))
+  const fromCities = sorted(routes.map(r => r.from))
+  const toCities = sorted(routes.filter(r => !from || r.from === from).map(r => r.to))
 
-    <g transform="translate(20, 80)">
-      <rect x="0" y="0" width="440" height="105" rx="14" fill="none" stroke="#4ADE80" strokeWidth="2"/>
-      <rect x="0" y="0" width="440" height="105" rx="14" fill="#4ADE80" opacity="0.04"/>
-      <rect x="0" y="68" width="440" height="37" rx="0" fill="#4ADE80" opacity="0.06"/>
-      <rect x="0" y="68" width="440" height="2.5" fill="#4ADE80" opacity="0.35"/>
-      <line x1="0" y1="34" x2="440" y2="34" stroke="#4ADE80" strokeWidth="1.5" opacity="0.25"/>
-      <rect x="14" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="16" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="70" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="72" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="126" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="128" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="182" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="184" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="238" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="240" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="294" y="7" width="46" height="24" rx="5" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.55"/>
-      <rect x="296" y="9" width="42" height="20" rx="3" fill="#4ADE80" opacity="0.08"/>
-      <rect x="352" y="4" width="72" height="30" rx="6" fill="none" stroke="#4ADE80" strokeWidth="2" opacity="0.75"/>
-      <rect x="354" y="6" width="68" height="26" rx="4" fill="#4ADE80" opacity="0.12"/>
-      <rect x="426" y="40" width="14" height="24" rx="3" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.45"/>
-      <rect x="428" y="42" width="10" height="10" rx="2" fill="#4ADE80" opacity="0.18"/>
-      <rect x="0" y="40" width="10" height="24" rx="3" fill="#4ADE80" opacity="0.12"/>
-      <circle cx="68" cy="103" r="24" fill="none" stroke="#4ADE80" strokeWidth="2"/>
-      <circle cx="68" cy="103" r="13" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.45"/>
-      <circle cx="68" cy="103" r="5" fill="#4ADE80" opacity="0.35"/>
-      <circle cx="338" cy="103" r="24" fill="none" stroke="#4ADE80" strokeWidth="2"/>
-      <circle cx="338" cy="103" r="13" fill="none" stroke="#4ADE80" strokeWidth="1.5" opacity="0.45"/>
-      <circle cx="338" cy="103" r="5" fill="#4ADE80" opacity="0.35"/>
-      <line x1="14" y1="46" x2="14" y2="65" stroke="#4ADE80" strokeWidth="1" opacity="0.25"/>
-      <line x1="26" y1="46" x2="26" y2="65" stroke="#4ADE80" strokeWidth="1" opacity="0.25"/>
-      <line x1="420" y1="46" x2="420" y2="65" stroke="#4ADE80" strokeWidth="1" opacity="0.25"/>
-      <line x1="432" y1="46" x2="432" y2="65" stroke="#4ADE80" strokeWidth="1" opacity="0.25"/>
-    </g>
+  const submit = e => {
+    e.preventDefault()
+    const params = new URLSearchParams(Object.entries({ from, to, date }).filter(([, v]) => v))
+    navigate(`/schedule?${params}`)
+  }
 
-    <circle cx="80" cy="240" r="3" fill="#FFC93C" opacity="0.15"/>
-    <circle cx="130" cy="248" r="2" fill="#FFC93C" opacity="0.1"/>
-    <circle cx="350" cy="240" r="3" fill="#FFC93C" opacity="0.15"/>
-    <circle cx="400" cy="248" r="2" fill="#FFC93C" opacity="0.1"/>
-  </svg>
-)
+  return (
+    <form className="home-search" onSubmit={submit}>
+      <label>Звідки
+        <select value={from} onChange={e => { setFrom(e.target.value); setTo('') }}>
+          <option value="">Будь-яке місто</option>
+          {fromCities.map(c => <option key={c}>{c}</option>)}
+        </select>
+      </label>
+      <label>Куди
+        <select value={to} onChange={e => setTo(e.target.value)}>
+          <option value="">Будь-яке місто</option>
+          {toCities.map(c => <option key={c}>{c}</option>)}
+        </select>
+      </label>
+      <label>Дата
+        <input type="date" value={date} min={new Date().toLocaleDateString('sv-SE')} onChange={e => setDate(e.target.value)} />
+      </label>
+      <button type="submit">Знайти рейс</button>
+    </form>
+  )
+}
 
 function FaqItem({ item }) {
   const [open, setOpen] = useState(false)
@@ -164,56 +150,28 @@ function Home() {
   return (
     <div>
 
-      {/* ГЕРОЙ — показується одразу, не залежить від API */}
-      <section className="hero" style={{
-        padding: '80px 2rem',
-        background: 'var(--bg2)',
-        borderBottom: '1px solid var(--border)',
-      }}>
-        <div className="hero-grid">
-          <div>
-            <p className="hero__eyebrow" style={{
-              color: '#3DA70F', fontFamily: 'Unbounded',
-              fontSize: '0.75rem', letterSpacing: '0.15em',
-              textTransform: 'uppercase', marginBottom: '16px',
-            }}>
-              Зручні подорожі Україною
-            </p>
-            <h1 className="hero__title" style={{
-              fontFamily: 'Unbounded',
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              fontWeight: 700, lineHeight: 1.15, marginBottom: '24px',
-            }}>
-              Автобусні рейси<br />
-              <span style={{ color: '#3DA70F' }}>швидко та зручно</span>
-            </h1>
-            <p className="hero__subtitle" style={{
-              color: 'var(--text2)', fontSize: '1.1rem',
-              maxWidth: '440px', marginBottom: '40px', lineHeight: 1.7,
-            }}>
-              Бронюйте квитки онлайн, обирайте зручний час відправлення та подорожуйте з комфортом
-            </p>
-            <div className="hero__cta-row" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              <Link to="/schedule" className="btn-primary">
-                Дивитись розклад <span aria-hidden="true">→</span>
-              </Link>
-              <Link to="/routes" className="btn-ghost">
-                Всі маршрути
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-bus" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <BusIllustration />
-          </div>
-        </div>
+      <section className="home-hero">
+        <h1>Автобусні квитки по Україні</h1>
+        <p>Оберіть напрямок і дату, а місце забронюйте онлайн</p>
+        <TripSearch routes={routes} />
+        <HeroBus />
       </section>
 
-      {/* СТАТИСТИКА */}
-      <section style={{ display: 'flex', justifyContent: 'center', gap: '2px', background: 'var(--border)' }}>
+      <section className="home-stats">
         <Stat value={routesCount} label="Маршрутів" />
         <Stat value={tripsCount} label="Рейсів" />
         <Stat value={citiesCovered} label="Міст у мережі" />
+      </section>
+
+      <section className="home-band">
+        <h2>Чому BusToRIA</h2>
+        <ul className="home-benefits">
+          {BENEFITS.map(([icon, title, text]) => (
+            <li key={title}>
+              <span className="home-icon"><svg viewBox="0 0 64 64" aria-hidden="true">{ICONS[icon]}</svg></span>
+              <h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ul>
       </section>
 
       {/* НАЙБЛИЖЧІ РЕЙСИ */}

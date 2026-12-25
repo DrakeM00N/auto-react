@@ -1,0 +1,58 @@
+/* Темна тема: графіт із зеленим відтінком замість синього з помаранчевим */
+[data-theme="dark"] {
+  --bg: #0E1512;
+  --bg2: #141E19;
+  --bg3: #1D2A23;
+  --accent: #5CC47A;
+  --accent-hover: #7AD694;
+  --text: #EAF1EC;
+  --text2: #9FB0A6;
+  --button-text: #0E1512;
+}
+
+.home-hero {
+  padding: 56px 1.25rem 16px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--bg3), var(--bg) 75%);
+}
+.home-hero h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.2; }
+.home-hero p { color: var(--text2); margin: 16px 0 36px; font-size: 1.1rem; }
+
+.home-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: left;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+}
+.home-search label { display: grid; gap: 6px; min-width: 0; font-size: 0.85rem; color: var(--text2); }
+.home-search select,
+.home-search input,
+.home-search button { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 1rem; }
+.home-search select,
+.home-search input { border: 1px solid var(--border2); }
+.home-search button { font-weight: 600; }
+.home-search button:hover { background: var(--accent-hover); }
+
+.home-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 72px; padding: 8px 1rem; text-align: center; }
+
+.home-band { padding: 64px 1.25rem; text-align: center; background: #12301F; color: #EAF1EC; }
+.home-band h2 { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; margin-bottom: 36px; }
+.home-benefits { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1000px; margin: 0 auto; }
+.home-benefits h3 { color: #7AD694; font-size: 1.1rem; margin-bottom: 8px; }
+.home-benefits p { color: #C3D3C9; line-height: 1.6; }
+
+@media (max-width: 800px) {
+  .home-search { grid-template-columns: 1fr; }
+  .home-benefits { grid-template-columns: 1fr; }
+}
+
+.home-bus { display: block; width: min(560px, 100%); height: auto; margin: 32px auto 0; }
+.home-icon { display: grid; place-items: center; width: 112px; height: 112px; margin: 0 auto 20px; border-radius: 50%; background: #5CC47A; }
+.home-icon svg { width: 58px; height: 58px; fill: none; stroke: #0E1512; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
