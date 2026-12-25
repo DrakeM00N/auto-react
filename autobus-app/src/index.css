@@ -21,20 +21,18 @@
   --button-text: #1A1814;
 }
 
-/* СВЕТЛАЯ ТЕМА */
-[data-theme="light"] {
-  --bg: #F6EEE2;
-  --bg2: #EEE3D5;
-  --bg3: #E3D5C6;
-  --accent: #A97B2E;
-  --accent-hover: #C19545;
-  --text: #342C22;
-  --text2: #7A6D5D;
-  --border: rgba(0, 0, 0, 0.06);
-  --border2: rgba(0, 0, 0, 0.09);
-  --shadow: 0 4px 24px rgba(0,0,0,0.06);
-  --button-bg: #C19545;
-  --button-text: #1A1814;
+/* Светлая тема: светлый фон с зелёным оттенком */
+:root:not([data-theme="dark"]) {
+  --bg: #F4F8F5;
+  --bg2: #FFFFFF;
+  --bg3: #E3F0E7;
+  --accent: #1F7A3D;
+  --accent-hover: #176332;
+  --text: #15241B;
+  --text2: #526459;
+  --button-text: #FFFFFF;
+  --border: #D5E5DA;
+  --border2: #BFD8C7;
 }
 
 body {
